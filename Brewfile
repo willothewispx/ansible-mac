@@ -4,6 +4,7 @@ brew "antidote"
 brew "can1357/tap/omp" # Oh My Pi coding agent CLI
 brew "dockutil"
 brew "eza"
+brew "fastlane"
 brew "ffmpeg"
 brew "fzf"
 brew "git"
@@ -12,6 +13,7 @@ brew "gitleaks" # secret scanner, used by .githooks/pre-commit
 brew "go"
 brew "go-task"
 brew "gh"
+brew "glab"
 brew "herdr"
 brew "infisical/get-cli/infisical"
 brew "lazygit"
@@ -25,6 +27,8 @@ brew "stow"
 brew "tmux"
 brew "tree-sitter"
 brew "tuios" # Terminal window manager / multiplexer
+brew "uv"
+brew "xcodegen"
 brew "yt-dlp"
 brew "zoxide"
 
@@ -109,3 +113,6 @@ cask "obsidian"
 
 # window manager
 cask "nikitabobko/tap/aerospace"
+
+# network
+cask "tailscale-app"
