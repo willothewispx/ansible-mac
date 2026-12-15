@@ -1,29 +1,51 @@
 #!/usr/bin/env bash
-# macOS defaults and, on MacBooks, the key remapping LaunchAgent.
+# macOS settings, one function per module.
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/lib.sh"
 
+# Comment out a module to skip it.
+MODULES=(
+  keyboard
+  backlight_keys
+)
 
-log "macOS defaults"
-defaults write -g ApplePressAndHoldEnabled -bool false
-
-# The LaunchAgent turns the Spotlight key (F4) into keyboard backlight down and the
-# Dictation key (F5) into backlight up. Only MacBooks have a backlight macOS controls.
-log "Key remapping LaunchAgent"
-model="$(system_profiler SPHardwareDataType | sed -n 's/^ *Model Name: //p')"
-if [ -z "$model" ]; then
+MODEL="$(system_profiler SPHardwareDataType | sed -n 's/^ *Model Name: //p')"
+if [ -z "$MODEL" ]; then
   warn "system_profiler reported no Mac model"
   exit 1
 fi
-if [[ "$model" == MacBook* ]]; then
-  src="$ROOT/macos/$LAUNCH_AGENT.plist"
-  dest="$HOME/Library/LaunchAgents/$LAUNCH_AGENT.plist"
-  mkdir -p "$HOME/Library/LaunchAgents"
-  if ! cmp -s "$src" "$dest"; then
-    cp "$src" "$dest"
-    chmod 600 "$dest"
-    launchctl bootout "gui/$(id -u)" "$dest" 2>/dev/null || true
-    launchctl bootstrap "gui/$(id -u)" "$dest" || warn "launchctl bootstrap failed (will load at next login)"
+
+is_macbook() { [[ "$MODEL" == MacBook* ]]; }
+
+install_launch_agent() {
+  local label="$1"
+  local src="$ROOT/macos/$label.plist"
+  local dest="$HOME/Library/LaunchAgents/$label.plist"
+  if cmp -s "$src" "$dest"; then return 0; fi
+  mkdir -p "$(dirname "$dest")"
+  cp "$src" "$dest"
+  chmod 600 "$dest"
+  launchctl bootout "gui/$(id -u)" "$dest" 2>/dev/null || true
+  launchctl bootstrap "gui/$(id -u)" "$dest" || warn "launchctl bootstrap failed for $label (will load at next login)"
+}
+
+
+keyboard() {
+  log "Keyboard"
+  # Holding a key repeats it, which Vim motions need, instead of showing the accent menu.
+  defaults write -g ApplePressAndHoldEnabled -bool false
+}
+
+# The Spotlight key (F4) becomes keyboard backlight down and the Dictation key (F5) backlight up.
+backlight_keys() {
+  log "Keyboard backlight keys"
+  if ! is_macbook; then
+    echo "Skipped: this $MODEL has no built-in keyboard backlight."
+    return 0
   fi
-else
-  echo "Skipped: this $model has no built-in keyboard backlight."
-fi
+  install_launch_agent com.local.KeyRemapping
+}
+
+
+for module in "${MODULES[@]}"; do
+  "$module"
+done
