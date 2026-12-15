@@ -1,15 +1,20 @@
 # ansible-mac
 Idempotent bootstrap for provisioning a mac.
 
+## New Mac
+1. `xcode-select --install` to get git.
+2. `git clone https://github.com/willothewispx/ansible-mac.git ~/code/ansible-mac && cd ~/code/ansible-mac`
+3. `./bootstrap.sh`
+
 ## Bootstrap
 ```
-./bootstrap.sh                # everything
-./bootstrap.sh brewfile mas   # only some steps
-task bootstrap:macos          # same via Taskfile
+./bootstrap.sh                 # everything
+./bootstrap.sh brewfile macos  # only some steps
 GIT_USER_NAME="..." GIT_USER_EMAIL="..." ./bootstrap.sh git
 ```
-Steps: homebrew, brewfile, mas, git, macos, dotfiles, hooks.
+Steps: homebrew, brewfile, remove-apps, git, macos, dotfiles, hooks.
 No secrets are stored in this repo. `./bootstrap.sh hooks` enables a gitleaks pre-commit scan.
+App Store apps are not automated. Install Canary Mail and OTP Auth from the App Store when needed.
 
 ## Apps
 

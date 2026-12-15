@@ -2,7 +2,6 @@
 
 brew "antidote"
 brew "can1357/tap/omp" # Oh My Pi coding agent CLI
-brew "dockutil"
 brew "eza"
 brew "fastlane"
 brew "ffmpeg"
@@ -11,13 +10,11 @@ brew "git"
 brew "git-delta"
 brew "gitleaks" # secret scanner, used by .githooks/pre-commit
 brew "go"
-brew "go-task"
 brew "gh"
 brew "glab"
 brew "herdr"
 brew "infisical/get-cli/infisical"
 brew "lazygit"
-brew "mas" # Mac App Store command-line interface
 brew "mole" # Deep clean and optimize your Mac
 brew "node"
 brew "nvim"
@@ -65,7 +62,29 @@ cask "brave-browser"
 
 # password manager
 cask "1password"
-cask "keeweb"
+
+# 2fa
+cask "ente-auth"
+
+# ai
+cask "chatgpt"
+cask "claude"
+cask "codex"
+
+# project management
+cask "linear"
+
+# database
+cask "tablepro"
+
+# keyboard
+cask "bazecor"
+
+# dictation
+cask "handy"
+
+# break reminder
+cask "lookaway"
 
 # video
 # cask "vlc"
@@ -80,18 +99,19 @@ cask "fantastical"
 # cask "hiddenbar"
 cask "appcleaner"
 
-# docker-desktop
-cask "docker-desktop"
+# containers
+cask "orbstack"
 
 # vpn
-# cask "mullvadvpn"
+cask "mullvad-vpn"
 
 # bookmark
 cask "raindropio"
 
 # file
 # cask "dropzone"
-# cask "cryptomator"
+cask "cryptomator"
+cask "proton-drive"
 
 # pdf
 cask "pdf-expert"
