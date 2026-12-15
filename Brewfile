@@ -1,7 +1,7 @@
 # Brewfile
 
 brew "antidote"
-brew "can1357/tap/omp" # Oh My Pi coding agent CLI
+brew "can1357/tap/omp", trusted: true # Oh My Pi coding agent CLI
 brew "eza"
 brew "ffmpeg" # yt-dlp merges separate video and audio streams with it
 brew "fzf"
@@ -12,7 +12,7 @@ brew "go" # Neovim's Mason and nvim-dap-go need it
 brew "go-task"
 brew "gh"
 brew "glab"
-brew "infisical/get-cli/infisical"
+brew "infisical/get-cli/infisical", trusted: true
 brew "lazygit"
 brew "mole" # Deep clean, app uninstall and disk analysis
 brew "node"
