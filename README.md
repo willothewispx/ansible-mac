@@ -15,6 +15,7 @@ DOTFILES_PROFILE=work ./bootstrap.sh dotfiles
 ```
 The dotfiles step asks for the personal or work profile once and saves it to `~/.zprofile`.
 Steps: homebrew, brewfile, remove-preinstalled-apps, git, macos, dotfiles, hooks.
+Before deleting the preinstalled apps, the remove-preinstalled-apps step asks you to allow your terminal in System Settings > Privacy & Security > App Management and waits for Return.
 No secrets are stored in this repo. `./bootstrap.sh hooks` enables a gitleaks pre-commit scan.
 App Store apps are not automated. Install Canary Mail and WireGuard from the App Store.
 Rex has no Homebrew cask. Download it from https://www.superlogical.com/rex.
