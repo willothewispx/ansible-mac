@@ -14,7 +14,8 @@ GIT_USER_NAME="..." GIT_USER_EMAIL="..." ./bootstrap.sh git
 ```
 Steps: homebrew, brewfile, remove-preinstalled-apps, git, macos, dotfiles, hooks.
 No secrets are stored in this repo. `./bootstrap.sh hooks` enables a gitleaks pre-commit scan.
-App Store apps are not automated. Install Canary Mail and OTP Auth from the App Store when needed.
+App Store apps are not automated. Install Canary Mail and WireGuard from the App Store.
+Rex has no Homebrew cask. Download it from https://www.superlogical.com/rex.
 
 ## Apps
 
@@ -45,12 +46,6 @@ App Store apps are not automated. Install Canary Mail and OTP Auth from the App 
 - Search available nerd fonts 
 ```
 brew search '/font-.*-nerd-font/'
-```
-
-### kitty terminal
-- debug fonts
-```
-kitty --debug-font-fallback
 ```
 
 # disable font smoothing https://www.fontsmoothingadjuster.com/

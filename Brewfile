@@ -3,62 +3,38 @@
 brew "antidote"
 brew "can1357/tap/omp" # Oh My Pi coding agent CLI
 brew "eza"
-brew "fastlane"
-brew "ffmpeg"
+brew "ffmpeg" # yt-dlp merges separate video and audio streams with it
 brew "fzf"
 brew "git"
 brew "git-delta"
 brew "gitleaks" # secret scanner, used by .githooks/pre-commit
-brew "go"
+brew "go" # Neovim's Mason and nvim-dap-go need it
+brew "go-task"
 brew "gh"
 brew "glab"
-brew "herdr"
 brew "infisical/get-cli/infisical"
 brew "lazygit"
-brew "mole" # Deep clean and optimize your Mac
+brew "mole" # Deep clean, app uninstall and disk analysis
 brew "node"
 brew "nvim"
 brew "ripgrep"
+brew "rust" # Neovim builds the blink.cmp fuzzy matcher with cargo
 brew "starship"
 brew "stow"
-brew "tmux"
-brew "tree-sitter"
-brew "tuios" # Terminal window manager / multiplexer
+brew "tex-fmt" # LaTeX formatter that texlab runs in Neovim
+brew "tree-sitter-cli" # Neovim's nvim-treesitter builds parsers with it
 brew "uv"
 brew "xcodegen"
 brew "yt-dlp"
 brew "zoxide"
 
 
-##################
-### Formatters  ###
-##################
-brew "latexindent"
-
-
-#############
-### Taps  ###
-#############
-
-
 #############
 ### Casks ###
 #############
 
-# code
-# cask "cursor"
-# cask "visual-studio-code"
-# cask "zed"
-
-# terminal
-# cask "kitty"
-# cask "iterm2"
-cask "ghostty"
-
 # browser
 cask "brave-browser"
-# cask "google-chrome"
-# cask "firefox"
 
 # password manager
 cask "1password"
@@ -86,53 +62,37 @@ cask "handy"
 # break reminder
 cask "lookaway"
 
-# video
-# cask "vlc"
-
 # clipboard manager
 cask "maccy"
 
 # calendar
 cask "fantastical"
 
-# utility
-# cask "hiddenbar"
-cask "appcleaner"
-
 # containers
 cask "orbstack"
 
-# vpn
-cask "mullvad-vpn"
-
-# bookmark
-cask "raindropio"
-
 # file
-# cask "dropzone"
 cask "cryptomator"
 cask "proton-drive"
 
 # pdf
 cask "pdf-expert"
 
-# torrent
-# cask "transmission"
-
 # fonts
 cask "font-monaspace"
+cask "font-monaspace-frozen" # Rex terminal font
 cask "font-monaspace-nf"
 cask "font-monaspace-var"
-cask "font-symbols-only-nerd-font"
+cask "font-symbols-only-nerd-font" # icons for eza and starship
 
-# api
-# cask "postman"
+# latex
+cask "mactex-no-gui" # TeX Live, including the latexmk that VimTeX compiles with
 
 # notes
 cask "obsidian"
 
 # window manager
-cask "nikitabobko/tap/aerospace"
+cask "omniwm"
 
 # network
 cask "tailscale-app"
