@@ -11,7 +11,9 @@ Idempotent bootstrap for provisioning a mac.
 ./bootstrap.sh                 # everything
 ./bootstrap.sh brewfile macos  # only some steps
 GIT_USER_NAME="..." GIT_USER_EMAIL="..." ./bootstrap.sh git
+DOTFILES_PROFILE=work ./bootstrap.sh dotfiles
 ```
+The dotfiles step asks for the personal or work profile once and saves it to `~/.zprofile`.
 Steps: homebrew, brewfile, remove-preinstalled-apps, git, macos, dotfiles, hooks.
 No secrets are stored in this repo. `./bootstrap.sh hooks` enables a gitleaks pre-commit scan.
 App Store apps are not automated. Install Canary Mail and WireGuard from the App Store.

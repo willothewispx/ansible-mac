@@ -7,7 +7,7 @@ BREW_PREFIX="/opt/homebrew"
 
 DOTFILES_REPO="${DOTFILES_REPO:-https://github.com/willothewispx/dotfiles.git}"
 DOTFILES_DIR="${DOTFILES_DIR:-$HOME/dotfiles}"
-DOTFILES_PACKAGES=(zsh nvim)
+DOTFILES_PACKAGES=(zsh nvim starship lazygit rex omp)
 
 # Preinstalled apps in /Applications to delete.
 REMOVE_APPS=("iMovie" "Keynote" "Pages" "Numbers" "GarageBand")
