@@ -7,7 +7,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-ALL_STEPS=(homebrew brewfile remove-apps git macos dotfiles hooks)
+ALL_STEPS=(homebrew brewfile remove-preinstalled-apps git macos dotfiles hooks)
 steps=("$@")
 [ ${#steps[@]} -eq 0 ] && steps=("${ALL_STEPS[@]}")
 
