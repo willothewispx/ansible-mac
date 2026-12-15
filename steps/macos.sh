@@ -21,6 +21,7 @@ install_launch_agent() {
   local src="$ROOT/macos/$label.plist"
   local dest="$HOME/Library/LaunchAgents/$label.plist"
   if cmp -s "$src" "$dest"; then return 0; fi
+  echo "Installing the $label LaunchAgent"
   mkdir -p "$(dirname "$dest")"
   cp "$src" "$dest"
   chmod 600 "$dest"
@@ -30,18 +31,16 @@ install_launch_agent() {
 
 
 keyboard() {
-  log "Keyboard"
-  # Holding a key repeats it, which Vim motions need, instead of showing the accent menu.
+  echo "Keyboard: holding a key repeats it, as Vim motions need, instead of showing accents."
   defaults write -g ApplePressAndHoldEnabled -bool false
 }
 
-# The Spotlight key (F4) becomes keyboard backlight down and the Dictation key (F5) backlight up.
 backlight_keys() {
-  log "Keyboard backlight keys"
   if ! is_macbook; then
-    echo "Skipped: this $MODEL has no built-in keyboard backlight."
+    echo "Backlight keys: skipped, this $MODEL has no built-in keyboard backlight."
     return 0
   fi
+  echo "Backlight keys: F4 (Spotlight) dims and F5 (Dictation) brightens the keyboard backlight."
   install_launch_agent com.local.KeyRemapping
 }
 

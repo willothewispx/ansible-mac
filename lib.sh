@@ -12,7 +12,6 @@ DOTFILES_PACKAGES=(zsh nvim starship lazygit rex omp git)
 # Preinstalled apps in /Applications to delete.
 REMOVE_APPS=("iMovie" "Keynote" "Pages" "Numbers" "GarageBand")
 
-log()  { printf '\n==> %s\n' "$*"; }
 warn() { printf 'WARN: %s\n' "$*" >&2; }
 
 load_brew() {

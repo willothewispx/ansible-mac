@@ -3,6 +3,7 @@
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/lib.sh"
 
 
-log "Brewfile"
 load_brew
-brew bundle install --file="$ROOT/Brewfile"
+echo "Installing the apps and tools in the Brewfile. Homebrew prints its progress below."
+echo "Large downloads such as MacTeX take a while, and some installers ask for your password."
+brew bundle install --verbose --file="$ROOT/Brewfile"

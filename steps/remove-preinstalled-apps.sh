@@ -7,12 +7,14 @@ source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/lib.sh"
 APP_MANAGEMENT_SETTINGS="x-apple.systempreferences:com.apple.preference.security?Privacy_AppBundles"
 
 
-log "Remove preinstalled apps"
 bundles=()
 for app in "${REMOVE_APPS[@]}"; do
   if [ -d "/Applications/$app.app" ]; then bundles+=("/Applications/$app.app"); fi
 done
-if [ ${#bundles[@]} -eq 0 ]; then exit 0; fi
+if [ ${#bundles[@]} -eq 0 ]; then
+  echo "None of ${REMOVE_APPS[*]} is installed."
+  exit 0
+fi
 
 if [ ! -t 0 ]; then
   warn "Deleting apps needs you at the terminal. Run ./bootstrap.sh remove-preinstalled-apps in a terminal window."
@@ -30,6 +32,7 @@ open "$APP_MANAGEMENT_SETTINGS"
 read -r -p "Press Return when the permission is on: "
 
 for bundle in "${bundles[@]}"; do
+  echo "Deleting $bundle"
   if ! sudo rm -rf "$bundle"; then
     warn "macOS blocked deleting $bundle. Check App Management for your terminal, then run ./bootstrap.sh again."
     exit 1

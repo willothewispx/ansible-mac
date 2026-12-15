@@ -21,12 +21,14 @@ save_profile() {
 }
 
 
-log "dotfiles"
 load_brew
-if [ ! -d "$DOTFILES_DIR/.git" ]; then
+if [ -d "$DOTFILES_DIR/.git" ]; then
+  echo "Dotfiles are already cloned in $DOTFILES_DIR."
+else
   git clone "$DOTFILES_REPO" "$DOTFILES_DIR"
 fi
 command -v stow >/dev/null || { warn "stow not installed, skipping"; exit 0; }
+echo "Linking ${DOTFILES_PACKAGES[*]}"
 for pkg in "${DOTFILES_PACKAGES[@]}"; do
   stow --no-folding -d "$DOTFILES_DIR" -t "$HOME" "$pkg" || warn "stow $pkg reported conflicts (existing real files?)"
 done
@@ -41,5 +43,6 @@ while [ "$profile" != personal ] && [ "$profile" != work ]; do
 done
 [ "$profile" = "$(saved_profile)" ] || save_profile "$profile"
 
+echo "Linking agents and omniwm for the $profile profile"
 DOTFILES_PROFILE="$profile" zsh "$DOTFILES_DIR/scripts/stow-profile" "$HOME" \
   || warn "stow-profile reported conflicts (existing real files?)"

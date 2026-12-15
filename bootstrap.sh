@@ -16,6 +16,10 @@ for s in "${steps[@]}"; do
     echo "Unknown step: $s (valid: ${ALL_STEPS[*]})" >&2
     exit 2
   fi
-  bash "$ROOT/steps/$s.sh"
 done
-echo; echo "==> Done"
+
+for i in "${!steps[@]}"; do
+  printf '\n==> [%d/%d] %s\n' "$((i + 1))" "${#steps[@]}" "${steps[$i]}"
+  bash "$ROOT/steps/${steps[$i]}.sh"
+done
+printf '\n==> Done\n'

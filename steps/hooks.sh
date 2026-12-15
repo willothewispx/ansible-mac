@@ -3,5 +3,5 @@
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/lib.sh"
 
 
-log "git hooks (secret scan before commit)"
+echo "Enabling the gitleaks pre-commit hook for this repo."
 git -C "$ROOT" config core.hooksPath .githooks
