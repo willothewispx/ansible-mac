@@ -13,6 +13,7 @@ Idempotent bootstrap for provisioning a mac.
 GIT_USER_NAME="..." GIT_USER_EMAIL="..." ./bootstrap.sh git
 DOTFILES_PROFILE=work ./bootstrap.sh dotfiles
 ```
+The dotfiles step clones the private dotfiles repo over SSH. On a new Mac it stops and lists how to add an SSH key to GitHub, then you continue with `./bootstrap.sh dotfiles hooks`.
 The dotfiles step asks for the personal or work profile once and saves it to `~/.zprofile`.
 Steps: homebrew, brewfile, remove-preinstalled-apps, git, macos, dotfiles, hooks.
 Before deleting the preinstalled apps, the remove-preinstalled-apps step asks you to allow your terminal in System Settings > Privacy & Security > App Management and waits for Return.

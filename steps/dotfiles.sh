@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Clone dotfiles, stow the shared packages, then the packages of DOTFILES_PROFILE.
+# The dotfiles repo is private, so cloning needs an SSH key that GitHub accepts.
 # The profile comes from DOTFILES_PROFILE, ~/.zprofile, or a prompt, and is saved to ~/.zprofile.
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/lib.sh"
 
@@ -24,8 +25,17 @@ save_profile() {
 load_brew
 if [ -d "$DOTFILES_DIR/.git" ]; then
   echo "Dotfiles are already cloned in $DOTFILES_DIR."
-else
-  git clone "$DOTFILES_REPO" "$DOTFILES_DIR"
+elif ! git clone "$DOTFILES_REPO" "$DOTFILES_DIR"; then
+  warn "Cloning $DOTFILES_REPO failed. On a new Mac, this means GitHub has no SSH key for it yet."
+  cat >&2 <<'EOF'
+Set up an SSH key, then continue the bootstrap:
+  1. Create a key: ssh-keygen -t ed25519
+  2. Copy its public key: pbcopy < ~/.ssh/id_ed25519.pub
+  3. Paste it at https://github.com/settings/ssh/new
+  4. Check that GitHub accepts it: ssh -T git@github.com
+  5. Continue: ./bootstrap.sh dotfiles hooks
+EOF
+  exit 1
 fi
 command -v stow >/dev/null || { warn "stow not installed, skipping"; exit 0; }
 echo "Linking ${DOTFILES_PACKAGES[*]}"
